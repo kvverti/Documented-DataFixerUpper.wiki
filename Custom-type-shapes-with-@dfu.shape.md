@@ -50,16 +50,16 @@ public interface Functor<F, Mu> {
 The following type hierarchies use custom rendering (link location underlined).
 
 - Functions. Function types of the form `Function*<T..., R>` are rendered as <code>(T...) <u>-&gt;</u> R</code>
-- Type classes. Type classes are interfaces that extend `Kind1` or `Kind2`. The form `TypeClass<F, C..., Mu>` is rendered as <code><u>TypeClass</u>&lt;C...&gt; F</code>
+- Type classes. Type classes are interfaces that extend `Kind1` or `Kind2`. The form `TypeClass<F, C..., Mu>` is rendered as <code><u>TypeClass</u> F</code>
 
 Examples:
 - `FunctionType<A, B>` should render as `(A) -> B`
-- `CartesianLike<T, C, Mu>` should render as `CartesianLike<C> T`
+- `CartesianLike<T, C, Mu>` should render as `CartesianLike T`
 - `DataResult<R>` should not use custom rendering
 
 `Mu` nested types use the same custom rendering as their enclosing types, with type parameters not present in the Mu type using `%^###` substitutions.
 
 Examples:
 - `FunctionType<A, B>.ReaderMu<A>` should render as `(A) -> _`
-- `CartesianLike<T, C, Mu>.Mu<C>` should render as `CartesianLike<C> _`
+- `CartesianLike<T, C, Mu>.Mu<C>` should render as `CartesianLike _`
 - `DataResult<R>.Mu` should render as `DataResult<_>`
